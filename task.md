@@ -37,11 +37,11 @@
 
 ### Step 1.2 ออกแบบ schema
 **ไฟล์:** `sql/schema.sql`
-- [ ] ตาราง `teams` (team_id, ชื่อย่อ, ชื่อเต็ม, conference)
-- [ ] ตาราง `games` (game_id, season, game_date, home_team_id, away_team_id, home_pts, away_pts, season_type)
-- [ ] ตาราง `team_game_stats` (game_id, team_id, สถิติที่สนใจ เช่น FG%, REB, AST, TOV) — PK เป็น `(game_id, team_id)`
-- [ ] ใส่ primary key / foreign key ให้ถูก
-- [ ] รัน schema: `docker compose exec -T db psql -U nba -d nba < sql/schema.sql`
+- [x] ตาราง `teams` (team_id, ชื่อย่อ, ชื่อเต็ม, conference)
+- [x] ตาราง `games` (game_id, season, game_date, home_team_id, away_team_id, home_pts, away_pts, season_type)
+- [x] ตาราง `team_game_stats` (game_id, team_id, สถิติที่สนใจ เช่น FG%, REB, AST, TOV) — PK เป็น `(game_id, team_id)`
+- [x] ใส่ primary key / foreign key ให้ถูก
+- [x] รัน schema: `docker compose exec -T db psql -U nba -d nba < sql/schema.sql`
 
 **เช็คตัวเอง:** ทำไม `team_game_stats` ต้องใช้ PK สองคอลัมน์? ถ้าไม่มี foreign key จะเกิดปัญหาอะไรได้?
 
