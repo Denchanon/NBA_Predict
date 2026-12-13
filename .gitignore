@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Env / secrets
+.env
+
+# Data & models (regenerate from the pipeline)
+data/*
+!data/.gitkeep
+models_store/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Tools
+.pytest_cache/
+.DS_Store
+.vscode/
+.idea/
