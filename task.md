@@ -29,9 +29,9 @@
 
 ### Step 1.1 สำรวจข้อมูล
 **ไฟล์:** `notebooks/01_explore_nba_api.ipynb` (สร้างเอง)
-- [ ] ใช้ `nba_api` (`leaguegamefinder.LeagueGameFinder`) ดึงผลเกมของฤดูกาลเดียว
-- [ ] ดูว่าแต่ละแถวคืออะไร: 1 เกมมีกี่แถว? คอลัมน์ไหนบอกทีมเหย้า/ทีมเยือน (ดูที่ `MATCHUP`: `vs.` = เหย้า, `@` = เยือน)
-- [ ] ดูว่ามีเกม preseason หรือ playoffs ปนมาไหม จะกรองยังไง (ดูที่ `SEASON_ID` / `GAME_ID`)
+- [x] ใช้ `nba_api` (`leaguegamefinder.LeagueGameFinder`) ดึงผลเกมของฤดูกาลเดียว
+- [x] ดูว่าแต่ละแถวคืออะไร: 1 เกมมีกี่แถว? คอลัมน์ไหนบอกทีมเหย้า/ทีมเยือน (ดูที่ `MATCHUP`: `vs.` = เหย้า, `@` = เยือน)
+- [x] ดูว่ามีเกม preseason หรือ playoffs ปนมาไหม จะกรองยังไง (ดูที่ `SEASON_ID` / `GAME_ID`)
 
 **เช็คตัวเอง:** 1 เกมใน dataframe มีกี่แถว? จะรวมเป็น 1 แถวต่อเกม (home vs away) ยังไง?
 
