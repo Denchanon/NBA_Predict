@@ -39,7 +39,7 @@
 **ไฟล์:** `sql/schema.sql`
 - [x] ตาราง `teams` (team_id, ชื่อย่อ, ชื่อเต็ม, conference)
 - [x] ตาราง `games` (game_id, season, game_date, home_team_id, away_team_id, home_pts, away_pts, season_type)
-- [x] ตาราง `team_game_stats` (game_id, team_id, สถิติที่สนใจ เช่น FG%, REB, AST, TOV) — PK เป็น `(game_id, team_id)`
+- [x] ตาราง `team_game_stats` (game_id, team_id, สถิติดิบ เช่น FGM, FGA, OREB, DREB, AST, TOV) — PK เป็น `(game_id, team_id)` เก็บแค่ค่าดิบ ไม่เก็บ % (คำนวณทีหลังจาก `sum(fgm) / sum(fga)`)
 - [x] ใส่ primary key / foreign key ให้ถูก
 - [x] รัน schema: `docker compose exec -T db psql -U nba -d nba < sql/schema.sql`
 
@@ -47,8 +47,8 @@
 
 ### Step 1.3 เชื่อม database
 **ไฟล์:** `src/nba_predict/db.py`
-- [ ] เขียน `get_engine()` ด้วย SQLAlchemy โดยอ่าน URL จาก `config.py`
-- [ ] ลอง `SELECT 1` ให้ผ่าน
+- [x] เขียน `get_engine()` ด้วย SQLAlchemy โดยอ่าน URL จาก `config.py`
+- [x] ลอง `SELECT 1` ให้ผ่าน
 
 ### Step 1.4 ดึงข้อมูลย้อนหลัง
 **ไฟล์:** `src/nba_predict/ingest/fetch_history.py`
