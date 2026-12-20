@@ -52,12 +52,12 @@
 
 ### Step 1.4 ดึงข้อมูลย้อนหลัง
 **ไฟล์:** `src/nba_predict/ingest/fetch_history.py`
-- [ ] `fetch_season(season)` → dataframe ดิบ
-- [ ] `to_games_table(df)` → 1 แถวต่อเกม
-- [ ] `save_games(df)` → บันทึกลง DB ด้วย `INSERT ... ON CONFLICT (game_id) DO NOTHING`
-- [ ] วนดึงย้อนหลังประมาณ 10 ฤดูกาล ใส่ `time.sleep()` ระหว่าง request และ retry เมื่อ timeout
-- [ ] ใช้ `logging` แทน `print`
-- [ ] รัน: `python -m nba_predict.ingest.fetch_history`
+- [x] `fetch_season(season)` → dataframe ดิบ
+- [x] `to_games_table(df)` → 1 แถวต่อเกม
+- [x] `save_games(df)` → บันทึกลง DB ด้วย `INSERT ... ON CONFLICT (game_id) DO NOTHING`
+- [x] วนดึงย้อนหลังประมาณ 10 ฤดูกาล ใส่ `time.sleep()` ระหว่าง request และ retry เมื่อ timeout
+- [x] ใช้ `logging` แทน `print`
+- [x] รัน: `python -m nba_predict.ingest.fetch_history`
 
 **เสร็จเมื่อ:** มีเกมใน DB หลายหมื่นแถว และรันซ้ำแล้วจำนวนแถวไม่เพิ่ม
 
