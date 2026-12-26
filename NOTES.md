@@ -71,8 +71,10 @@
 
 ## ผลการทดลอง (Phase 2)
 
+Test: ฤดูกาล 2025-26 (1,321 เกม รวม play-in และ playoffs), train: 2017-18 ถึง 2024-25
+
 | Model | Log loss | Brier | Accuracy |
 |---|---|---|---|
-| Home always wins | | | |
+| Home always wins (p = 0.562) | 0.6872 | 0.2470 | 0.5549 |
 | Elo | | | |
 | Logistic Regression | | | |

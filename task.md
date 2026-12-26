@@ -76,7 +76,7 @@
 
 ### Step 2.1 Baseline ง่ายที่สุด
 **ไฟล์:** `src/nba_predict/models/baselines.py`
-- [ ] `home_always_wins()` ทายว่าทีมเหย้าชนะทุกเกม แล้ววัด accuracy บนฤดูกาลล่าสุด
+- [x] `home_always_wins()` ทายว่าทีมเหย้าชนะทุกเกม แล้ววัด accuracy บนฤดูกาลล่าสุด
 
 ### Step 2.2 Elo rating (เขียนเองตั้งแต่ศูนย์)
 **ไฟล์:** `src/nba_predict/features/elo.py`, `tests/test_elo.py`

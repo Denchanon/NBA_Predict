@@ -4,6 +4,7 @@ Check the connection with: python -m nba_predict.db
 """
 from functools import lru_cache
 
+import pandas as pd
 from sqlalchemy import create_engine, text
 from sqlalchemy.engine import Engine
 
@@ -20,6 +21,19 @@ def get_engine() -> Engine:
     # pool_pre_ping tests a pooled connection before using it, so a connection
     # dropped by a Postgres restart is replaced instead of raising an error.
     return create_engine(DATABASE_URL, pool_pre_ping=True)
+
+
+def load_played_games(engine: Engine | None = None) -> pd.DataFrame:
+    """All played games in time order, with home_win (1 = home team won)."""
+    query = """
+        SELECT game_id, season, season_type, game_date, home_team_id, away_team_id,
+               is_neutral, home_pts, away_pts, (home_pts > away_pts)::int AS home_win
+        FROM games
+        WHERE is_played
+        ORDER BY game_date, game_id
+    """
+    games = pd.read_sql(query, engine or get_engine(), parse_dates=["game_date"])
+    return games
 
 
 def check_connection() -> None:
