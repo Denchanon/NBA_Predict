@@ -8,6 +8,7 @@ import argparse
 import pandas as pd
 
 from nba_predict.db import load_played_games
+from nba_predict.features.elo import pregame_ratings
 from nba_predict.models.evaluate import score
 
 
@@ -29,8 +30,12 @@ def home_always_wins(games: pd.DataFrame, home_win_rate: float) -> pd.Series:
 
 
 def elo_only(games: pd.DataFrame) -> pd.Series:
-    """TODO: home win probability from pre-game Elo ratings alone."""
-    raise NotImplementedError
+    """Home win probability from pre-game Elo ratings alone.
+
+    Pass every game from the first season on, not only the test season: the ratings
+    need earlier seasons to warm up. Each game still uses only the games before it.
+    """
+    return pregame_ratings(games)["p_home_win"]
 
 
 def latest_complete_season(games: pd.DataFrame) -> str:
@@ -49,13 +54,19 @@ def main() -> None:
     test = games[games["season"] == test_season]
 
     rate = home_win_rate(train)
-    metrics = score(test["home_win"], home_always_wins(test, rate))
+    # Elo runs over every game up to the end of the test season, then only test games are scored.
+    elo_p = elo_only(games[games["season"] <= test_season])
+    results = {
+        "Home always wins": score(test["home_win"], home_always_wins(test, rate)),
+        "Elo": score(test["home_win"], elo_p.loc[test.index]),
+    }
 
     print(f"Train: {train['season'].min()} to {train['season'].max()} ({len(train)} games), "
           f"home win rate {rate:.3f}")
     print(f"Test:  {test_season} ({len(test)} games), home won {test['home_win'].mean():.3f}")
-    print(f"Home always wins: log loss {metrics['log_loss']:.4f} | "
-          f"Brier {metrics['brier']:.4f} | accuracy {metrics['accuracy']:.4f}")
+    for name, m in results.items():
+        print(f"{name:<17} log loss {m['log_loss']:.4f} | Brier {m['brier']:.4f} | "
+              f"accuracy {m['accuracy']:.4f}")
 
 
 if __name__ == "__main__":
